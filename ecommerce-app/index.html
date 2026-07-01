@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEasy | Product Catalog</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-bag-check-fill me-1"></i>ShopEasy
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <span class="nav-link" id="cartCount">
+              <i class="bi bi-cart3"></i> Cart (<span id="cartCountValue">0</span>)
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / Filter Bar -->
+  <header class="hero py-5 text-white text-center">
+    <div class="container">
+      <h1 class="fw-bold">Discover Products You'll Love</h1>
+      <p class="lead mb-0">Browse, search, and filter our full catalog in real time.</p>
+    </div>
+  </header>
+
+  <main class="container my-4">
+
+    <!-- Search & Filter Controls -->
+    <section class="filter-bar card shadow-sm p-3 mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-md-4">
+          <label for="searchInput" class="form-label small fw-semibold mb-1">Search</label>
+          <input
+            type="text"
+            id="searchInput"
+            class="form-control"
+            placeholder="Search products..."
+          />
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label for="categorySelect" class="form-label small fw-semibold mb-1">Category</label>
+          <select id="categorySelect" class="form-select">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label for="sortSelect" class="form-label small fw-semibold mb-1">Sort By</label>
+          <select id="sortSelect" class="form-select">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Rating: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-2 d-grid">
+          <label class="form-label small fw-semibold mb-1 d-none d-md-block">&nbsp;</label>
+          <button id="resetBtn" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status / Result count -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span id="resultCount" class="text-muted small"></span>
+      <div id="loadingIndicator" class="text-muted small d-none">
+        <span class="spinner-border spinner-border-sm me-1"></span>Loading products...
+      </div>
+    </div>
+
+    <!-- Error Alert -->
+    <div id="errorAlert" class="alert alert-danger d-none" role="alert"></div>
+
+    <!-- Product Grid -->
+    <section id="productGrid" class="row g-4"></section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="text-center py-5 d-none">
+      <i class="bi bi-search display-4 text-muted"></i>
+      <p class="mt-3 text-muted">No products match your search or filter.</p>
+    </div>
+
+  </main>
+
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container small">
+      &copy; 2025 ShopEasy. Built with HTML5, CSS3, Bootstrap &amp; Object-Oriented JavaScript.
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- App Scripts (OOJS classes, loaded in dependency order) -->
+  <script src="js/Product.js"></script>
+  <script src="js/ProductService.js"></script>
+  <script src="js/ProductStore.js"></script>
+  <script src="js/CartManager.js"></script>
+  <script src="js/UIRenderer.js"></script>
+  <script src="js/App.js"></script>
+</body>
+</html>
